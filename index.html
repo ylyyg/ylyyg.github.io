@@ -1,0 +1,729 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0"/>
+<title>RUMENGLING 丨 创作如诗</title>
+<link rel="icon" href="images/home/column_music_like2.svg">
+<style>
+* { padding: 0; margin: 0; list-style: none; font-family: DIN-Fonts, HarmonyOS-Sans, PingFang SC, Microsoft YaHei; }
+html { scroll-behavior: smooth; }
+:root { --bg: #f2f4f6; --surface: #fff; --text: #000; --text-1: #444; --text-2: #888; --text-3: #999; --text-4: #ddd; --line: #eee; --accent: #ff4e4e; --accent-hover: #e23a3a; --accent-soft: #ffdcdc; --highlight: rgba(255, 78, 78, 0.2); --glass: rgba(255, 255, 255, 0.72); --glass-panel: rgba(255, 255, 255, 0.82); --glass-fallback: rgba(255, 255, 255, 0.96); --disabled-bg: #e6e8eb; --disabled-text: #9aa1a9; --icon-filter: none; --theme-icon-dark: block; --theme-icon-light: none; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #171a20; --surface: #1e222a; --text: #e9ecf1; --text-1: #c6ccd6; --text-2: #98a1ae; --text-3: #828c9a; --text-4: #454c57; --line: #2c313a; --accent: #ff5b5b; --accent-hover: #ff7373; --accent-soft: rgba(255, 91, 91, 0.16); --highlight: rgba(255, 91, 91, 0.26); --glass: rgba(30, 34, 42, 0.78); --glass-panel: rgba(30, 34, 42, 0.9); --glass-fallback: rgba(30, 34, 42, 0.96); --disabled-bg: #2a2f38; --disabled-text: #8a93a1; --icon-filter: invert(1) hue-rotate(180deg); --theme-icon-dark: none; --theme-icon-light: block; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #171a20; --surface: #1e222a; --text: #e9ecf1; --text-1: #c6ccd6; --text-2: #98a1ae; --text-3: #828c9a; --text-4: #454c57; --line: #2c313a; --accent: #ff5b5b; --accent-hover: #ff7373; --accent-soft: rgba(255, 91, 91, 0.16); --highlight: rgba(255, 91, 91, 0.26); --glass: rgba(30, 34, 42, 0.78); --glass-panel: rgba(30, 34, 42, 0.9); --glass-fallback: rgba(30, 34, 42, 0.96); --disabled-bg: #2a2f38; --disabled-text: #8a93a1; --icon-filter: invert(1) hue-rotate(180deg); --theme-icon-dark: none; --theme-icon-light: block; color-scheme: dark; }
+img[src^="images/home/"][src$=".svg"]:not([src*="content_poster"]):not(.theme-icon) { filter: var(--icon-filter); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@font-face { font-family: DIN-Fonts; font-weight: normal; font-display: swap; src: url(fonts/DIN-Fonts.otf); }
+@font-face { font-family: HarmonyOS-Sans; font-weight: normal; font-display: swap; src: url(fonts/HarmonyOS-Sans-Regular.ttf); }
+@font-face { font-family: HarmonyOS-Sans; font-weight: bold; font-display: swap; src: url(fonts/HarmonyOS-Sans-Bold.ttf); }
+body { background:  var(--bg) ; }
+.nav { height: 64px; width: 100%; background: transparent; position: fixed; top: 0; left: 0; z-index: 999; }
+.nav::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background:  var(--glass) ; -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); z-index: -1; pointer-events: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav::before { background:  var(--glass-fallback) ; } }
+.nav-pc { height: 64px; width: 1320px; margin: auto; }
+.nav-pc1 { height: 64px; width: 1320px; margin: auto; }
+.nav-pc-logo { height: 64px; width: 180px; line-height: 64px; font-size: 24px; font-weight: bold; text-align: left; color:  var(--text) ; float: left; margin-left: 20px; font-family: HarmonyOS-Sans; white-space: nowrap; }
+.nav-pc-logo a { text-decoration: none; color:  var(--text) ; font-weight: bold; font-family: HarmonyOS-Sans; }
+.nav-pc-center { height: 64px; width: 24px; float: right; margin-right: 20px; }
+.theme-btn { display: block; height: 24px; width: 24px; padding: 20px; box-sizing: content-box; background: none; border: 0; color: var(--text); cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; }
+.theme-btn img { display: block; width: 24px; height: 24px; }
+.theme-btn img.i-dark { display: var(--theme-icon-dark); }
+.theme-btn img.i-light { display: var(--theme-icon-light); }
+.nav-pc-center .theme-btn { margin-left: -20px; }
+.nav-mobile-center .theme-btn { margin-right: -20px; }
+.nav-pc2 { height: 64px; width: 1320px; margin: -64px auto 0; }
+.nav-pc-menu { height: 64px; width: 500px; margin: auto; position: relative; }
+.nav-pc-menu li { height: 64px; width: 100px; float: left; text-align: center; line-height: 64px; letter-spacing: 1px; }
+.nav-pc-menu li a { display: block; width: 100%; height: 64px; text-decoration: none; color:  var(--text) ; transition: color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+.nav-pc-menu li a:hover, .nav-pc-menu li a.is-active { color:  var(--accent) ; }
+.nav-pc-indicator { position: absolute; left: 0; bottom: 12px; height: 6px; width: 0; background:  var(--accent) ; opacity: 0; pointer-events: none; transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), width 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease; }
+@media (prefers-reduced-motion: reduce) { .nav-pc-indicator { transition: none !important; } }
+.nav-mobile { display: none; }
+.main { height: 828px; width: 100%; margin: 64px auto 0; background:  var(--surface) ; }
+.main-box { height: 828px; width: 1320px; margin: auto; }
+.main-box-left { height: 828px; width: 640px; float: left; padding: 0 0 0 20px; }
+.main-box-left-content1 { height: 240px; width: 640px; font-size: 80px; line-height: 120px; font-weight: bold; padding: 228px 0 0 0; }
+.main-box-left-content2 { height: 80px; width: 640px; line-height: 40px; font-size: 20px; margin-top: 40px; letter-spacing: 1px; color:  var(--text-2) ; }
+.main-box-left-content2 span { box-shadow: 0 -10px 0 var(--highlight) inset; }
+.main-box-right { height: 580px; width: 580px; float: left; padding: 124px 20px 0 60px; }
+.main-box-right img { height: 580px; width: 580px; }
+.point { height: 64px; margin-top: -64px; }
+.column-title { height: 24px; width: 1280px; margin: auto; padding: 64px 20px; }
+.column-title-icon { height: 24px; width: 24px; float: left; }
+.column-title-icon img { height: 24px; width: 24px; display: block; }
+.column-title-content { height: 24px; width: 96px; font-size: 22px; line-height: 24px; margin-left: 20px; float: left; }
+.column-box1 { height: 480px; width: 1320px; margin: auto; }
+.column-box-project { height: 360px; width: 280px; background:  var(--surface) ; border-radius: 24px; padding: 60px; float: left; margin: 0 20px; }
+.column-box-project-icon { height: 48px; width: 48px; padding: 24px; background:  var(--accent-soft) ; border-radius: 12px; margin: auto; }
+.column-box-project-icon img { height: 48px; width: 48px; display: block; }
+.column-box-project-title { height: 50px; width: 280px; font-size: 26px; line-height: 50px; text-align: center; letter-spacing: 1px; margin-top: 72px; }
+.column-box-project-content { height: 50px; width: 280px; font-size: 16px; line-height: 50px; text-align: center; letter-spacing: 1px; color:  var(--text-2) ; }
+.column-box-project-btn { height: 48px; width: 96px; line-height: 48px; text-align: center; background:  var(--accent) ; border-radius: 12px; padding: 0 16px; color: #fff; margin: 44px auto 0; letter-spacing: 1px; transition: background-color 0.25s ease; position: relative; }
+.column-box-project-btn a { position: absolute; top: 0; left: 0; right: 0; bottom: 0; text-decoration: none; color: #fff; }
+.column-box-project-btn.is-disabled { background:  var(--disabled-bg) ; color:  var(--disabled-text) ; cursor: default; }
+.column-box-project-btn:not(.is-disabled):hover { background:  var(--accent-hover) ; }
+.column-box2 { height: 480px; width: 1320px; margin: auto; }
+.column-box-music { height: 360px; width: 500px; background:  var(--surface) ; border-radius: 24px; padding: 60px; float: left; margin: 0 20px; }
+.column-box-music-title { height: 50px; width: 500px; font-size: 26px; line-height: 50px; text-align: left; letter-spacing: 1px; margin-bottom: 10px; }
+.column-box-music-content { height: 50px; width: auto; font-size: 16px; line-height: 44px; text-align: left; letter-spacing: 1px; color:  var(--text-2) ; }
+.column-box-music-content span { font-size: 20px; color:  var(--text) ; }
+.column-box-music-list1 { height: 60px; width: 500px; background:  var(--surface) ; border-radius: 12px; }
+.column-box-music-list2 { height: 60px; width: 500px; background:  var(--accent-soft) ; border-radius: 12px; }
+.column-box-music-list3 { height: 60px; width: 500px; background:  var(--bg) ; border-radius: 12px; }
+.column-box-music-list-icon { height: 60px; width: 15%; float: left; }
+.column-box-music-list-icon img { height: 20px; width: 20px; padding: 20px; display: block; }
+.column-box-music-list-title { height: 60px; width: 35%; float: left; line-height: 60px; text-align: left; font-size: 16px; letter-spacing: 1px; }
+.column-box-music-list-author { height: 60px; width: 30%; float: left; line-height: 60px; text-align: left; font-size: 16px; letter-spacing: 1px; }
+.column-box-music-list-time { height: 60px; width: 20%; float: left; line-height: 60px; text-align: left; font-size: 16px; letter-spacing: 1px; }
+.column-box3 { height: 480px; width: 1320px; margin: auto; }
+.column-box-trip { height: 360px; width: 500px; background:  var(--surface) ; border-radius: 24px; padding: 60px; float: left; margin: 0 20px; }
+.column-box-trip-airlines { height: 36px; width: 100%; }
+.column-box-trip-airlines-logo { height: 36px; width: 36px; float: left; border-radius: 100px; }
+.column-box-trip-airlines-logo img { height: 36px; width: 36px; border-radius: 100px; }
+.column-box-trip-airlines-name { height: 36px; width: auto; float: left; font-size: 18px; line-height: 36px; margin-left: 16px; letter-spacing: 1px; }
+.column-box-trip-airlines-model { height: 24px; width: auto; background:  var(--bg) ; line-height: 24px; float: left; padding: 0 4px; border-radius: 3px; color:  var(--text-3) ; margin: 6px 0 6px 16px; font-size: 14px; letter-spacing: 1px; }
+.column-box-trip-ticket { height: 108px; width: 100%; margin: 30px 0 36px; }
+.column-box-trip-ticket-code1 { height: 24px; width: 50%; float: left; text-align: left; line-height: 24px; font-size: 18px; color:  var(--text-3) ; letter-spacing: 1px; }
+.column-box-trip-ticket-code2 { height: 24px; width: 50%; float: left; text-align: right; line-height: 24px; font-size: 18px; color:  var(--text-3) ; letter-spacing: 1px; }
+.column-box-trip-ticket-airport1 { height: 60px; width: 45%; float: left; line-height: 60px; font-size: 22px; text-align: left; letter-spacing: 1px; }
+.column-box-trip-ticket-icon { height: 60px; width: 10%; float: left; }
+.column-box-trip-ticket-icon img { height: 24px; width: 24px; padding: 18px 0; display: block; margin: auto; }
+.column-box-trip-ticket-airport2 { height: 60px; width: 45%; float: left; line-height: 60px; font-size: 22px; text-align: right; letter-spacing: 1px; }
+.column-box-trip-ticket-time1 { height: 24px; width: 50%; float: left; text-align: left; line-height: 24px; font-size: 16px; color:  var(--text-3) ; letter-spacing: 1px; }
+.column-box-trip-ticket-time2 { height: 24px; width: 50%; float: left; text-align: right; line-height: 24px; font-size: 16px; color:  var(--text-3) ; letter-spacing: 1px; }
+.column-box-trip-info { height: 150px; width: 100%; background:  var(--bg) ; padding: 20px; box-sizing: border-box; border-radius: 12px; }
+.column-box-trip-info-info1 { height: 55px; width: 25%; line-height: 55px; text-align: left; float: left; color:  var(--text-1) ; font-size: 16px; letter-spacing: 1px; }
+.column-box-trip-info-info2 { height: 55px; width: 25%; line-height: 55px; text-align: center; float: left; color:  var(--text-1) ; font-size: 16px; letter-spacing: 1px; }
+.column-box-trip-info-info3 { height: 55px; width: 25%; line-height: 55px; text-align: right; float: left; color:  var(--text-1) ; font-size: 16px; letter-spacing: 1px; }
+.column-box4 { height: 480px; width: 1320px; margin: auto; }
+.column-box-about1 { height: 360px; width: 500px; background:  var(--surface) ; border-radius: 24px; padding: 60px; float: left; margin: 0 20px; }
+.column-box-about2 { height: 360px; width: 500px; background:  var(--surface) ; border-radius: 24px; padding: 60px; float: left; margin: 0 20px; }
+.column-box-about-flow1 { height: 168px; width: 500px; margin-bottom: 24px; }
+.column-box-about-flow2 { height: 168px; width: 500px; }
+.column-box-about-flow-headsculpture1 { height: 72px; width: 72px; float: left; margin-right: 24px; }
+.column-box-about-flow-headsculpture2 { height: 72px; width: 72px; float: left; margin-left: 24px; }
+.column-box-about-flow-headsculpture3 { height: 72px; width: 72px; float: none; margin-bottom: 24px; margin: auto; display: none; }
+.column-box-about-flow-headsculpture1 img { height: 72px; width: 72px; border-radius: 100px; }
+.column-box-about-flow-headsculpture2 img { height: 72px; width: 72px; border-radius: 100px; }
+.column-box-about-flow-headsculpture3 img { height: 72px; width: 72px; border-radius: 100px; }
+.column-box-about-flow-box { height: 112px; width: 348px; float: left; background:  var(--bg) ; border-radius: 12px; padding: 28px; }
+.column-box-about-flow-content { height: 80px; width: 348px; line-height: 36px; font-size: 18px; letter-spacing: 1px; }
+.column-box-about-flow-group { height: 32px; width: auto; float: left; }
+.column-box-about-flow-icon { height: 14px; width: 14px; margin-right: 6px; float: left; padding: 9px 0 9px 0; }
+.column-box-about-flow-icon img { height: 14px; width: 14px; display: block; }
+.column-box-about-flow-time { height: 32px; width: auto; font-size: 14px; color:  var(--text-2) ; line-height: 32px; float: left; margin-right: 16px; letter-spacing: 1px; }
+.column-box-about-flow-phone { height: 32px; width: auto; font-size: 14px; color:  var(--text-2) ; line-height: 32px; float: left; margin-right: 16px; letter-spacing: 1px; }
+.column-box-about-flow-position { height: 32px; width: auto; font-size: 14px; color:  var(--text-2) ; line-height: 32px; float: left; letter-spacing: 1px; }
+.column-box-about-title { height: 50px; width: 500px; font-size: 26px; line-height: 50px; text-align: left; letter-spacing: 1px; margin-bottom: 0px; }
+.column-box-about-follow { height: 132px; width: 50%; float: left; margin-top: 23px; }
+.column-box-about-follow-icon { height: 60px; width: 60px; background:  var(--accent-soft) ; border-radius: 12px; }
+.column-box-about-follow-icon img { height: 30px; width: 30px; padding: 15px; display: block; }
+.column-box-about-follow-info { height: 48px; width: 100%; font-size: 18px; line-height: 48px; letter-spacing: 1px; }
+.column-box-about-follow-btn { height: 24px; width: auto; color:  var(--text-2) ; letter-spacing: 1px; line-height: 24px; }
+.column-box-about-follow-btn a { color:  var(--accent) ; text-decoration: none; }
+.footers { height: 64px; width: 100%; background:  var(--surface) ; margin-top: 64px; }
+.footer { height: 16px; width: 1280px; margin: auto; padding: 24px 20px; background:  var(--surface) ; }
+.footer-copyright { height: 16px; width: 640px; float: left; }
+.footer-copyright-content { float: left; height: 16px; width: auto; line-height: 16px; font-size: 13px; text-align: left; color:  var(--text-2) ; letter-spacing: 1px; }
+.footer-copyright-content a { text-decoration: none; color:  var(--text-2) ; }
+.footer-copyright-content a:hover { color:  var(--accent) ; }
+.footer-copyright-separator { float: left; padding-left: 8px; padding-right: 8px; color:  var(--text-4) ; height: 16px; width: auto; line-height: 16px; font-size: 13px; text-align: left; letter-spacing: 1px; }
+.footer-language { height: 16px; width: 640px; float: left; font-size: 13px; line-height: 16px; text-align: right; color:  var(--text-2) ; letter-spacing: 1px; }
+.footer-language a { text-decoration: none; color:  var(--text-2) ; }
+.footer-language a:hover { color:  var(--accent) ; }
+.footer-language span.s1 { color:  var(--text-4) ; padding-left: 8px; padding-right: 8px; }
+.footer-language span.s2 { color:  var(--text-4) ; }
+::selection { background:  var(--accent-soft) ; }
+ @media only screen and (max-width:1319px) {
+.nav-pc { display: none; }
+.nav-mobile { height: 64px; width: 100%; margin: auto; display: inherit; }
+.nav-mobile1 { height: 64px; width: 100%; margin: auto; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; position: relative; }
+.nav-mobile-menu { height: 64px; width: auto; flex: none; display: flex; align-items: center; }
+.nav-mobile-menu img { height: 24px; width: 24px; padding: 20px; margin-left: -20px; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.25s ease, opacity 0.25s ease; }
+.nav-mobile-menu ul { display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; width: 100%; background:  var(--glass-panel) ; -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); z-index: 100; padding: 0 20px; box-sizing: border-box; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.nav-mobile-menu.is-open ul { display: block; animation: navMenuFade 0.22s ease-out both; }
+.nav-mobile-menu.is-open img { transform: none; opacity: 1; }
+.nav-mobile-menu.is-open ul li { animation: navItemIn 0.32s ease-out both; }
+.nav-mobile-menu.is-open ul li:nth-child(2) { animation-delay: 0.04s; }
+.nav-mobile-menu.is-open ul li:nth-child(3) { animation-delay: 0.08s; }
+.nav-mobile-menu.is-open ul li:nth-child(4) { animation-delay: 0.12s; }
+.nav-mobile-menu.is-open ul li:nth-child(5) { animation-delay: 0.16s; }
+@keyframes navMenuFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes navItemIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+body.nav-open { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .nav-mobile-menu.is-open ul, .nav-mobile-menu.is-open ul li { animation: none !important; } }
+.nav-mobile-menu ul li { height: 64px; width: 100%; line-height: 64px; color:  var(--text) ; border-bottom: 1px solid var(--line); letter-spacing: 1px; }
+.nav-mobile-menu ul li a { display: block; width: 100%; height: 64px; text-decoration: none; color:  var(--text) ; transition: color 0.18s ease; -webkit-tap-highlight-color: transparent; }
+.nav-mobile-menu ul li a:hover, .nav-mobile-menu ul li a:active, .nav-mobile-menu ul li a:focus-visible { color:  var(--accent) ; }
+.nav-mobile-logo { position: absolute; left: 50%; top: 0; transform: translateX(-50%); height: 64px; width: auto; line-height: 64px; font-size: 22px; font-weight: bold; text-align: center; color:  var(--text) ; margin: 0; font-family: HarmonyOS-Sans; white-space: nowrap; }
+.nav-mobile-center { height: 64px; width: auto; flex: none; display: flex; align-items: center; }
+.nav-mobile-logo a { text-decoration: none; color:  var(--text) ; font-weight: bold; font-family: HarmonyOS-Sans; }
+.main { height: 754px; padding: 0 20px; box-sizing: border-box; }
+.main-box { height: 754px; width: 100%; margin: 65px auto 0; background:  var(--surface) ; }
+.main-box-left { height: 330px; width: 100%; padding: 0; float: none; }
+.main-box-left-content1 { height: 120px; width: 100%; font-size: 48px; line-height: 60px; padding: 90px 0 0 0; text-align: center; }
+.main-box-left-content2 { height: 60px; width: 100%; line-height: 30px; font-size: 16px; margin-top: 20px; text-align: center; }
+.main-box-right { height: auto; width: 100%; padding: 0; margin: auto; float: none; }
+.main-box-right img { height: 360px; width: 360px; margin: auto; text-align: center; max-width: 100%; display: block; }
+.column-title { width: 100%; margin: 0 auto 24px; padding: 44px 20px; box-sizing: border-box; }
+.column-box1 { height: 1150px; width: 100%; padding: 0 20px; box-sizing: border-box; }
+.column-box-project { height: 370px; width: 100%; padding: 30px; margin: 0; box-sizing: border-box; margin: 0 0 20px 0; }
+.column-box-project-title { width: 100%; font-size: 24px; margin-top: 42px; }
+.column-box-project-content { width: 100%; }
+.column-box-project-btn { padding: 0 15px; margin: 24px auto 0; }
+.column-box2 { height: 840px; width: 100%; padding: 0 20px; box-sizing: border-box; }
+.column-box-music { height: 410px; width: 100%; padding: 20px 30px 30px 30px; margin: 0 0 20px 0; box-sizing: border-box; }
+.column-box-music-title { width: 100%; font-size: 24px; text-align: center; }
+.column-box-music-content { width: 100%; text-align: center; }
+.column-box-music-content span { font-size: 18px; }
+.column-box-music-list1 { width: 100%; }
+.column-box-music-list2 { width: 100%; }
+.column-box-music-list3 { width: 100%; }
+.column-box-music-list-icon { width: 20%; }
+.column-box-music-list-title { width: 50%; font-size: 15px; }
+.column-box-music-list-author { font-size: 15px; }
+.column-box-music-list-time { font-size: 15px; display: none; }
+.column-box3 { height: 740px; width: 100%; padding: 0 20px; box-sizing: border-box; }
+.column-box-trip { width: 100%; padding: 30px; box-sizing: border-box; margin: 0 0 20px 0; }
+.column-box-trip-airlines { height: 32px; }
+.column-box-trip-airlines-logo { height: 32px; width: 32px; }
+.column-box-trip-airlines-logo img { height: 32px; width: 32px; }
+.column-box-trip-airlines-name { height: 32px; font-size: 16px; line-height: 32px; margin-left: 12px; }
+.column-box-trip-airlines-model { margin: 4px 0 4px 12px; }
+.column-box-trip-ticket { margin: 22px 0 26px; }
+.column-box-trip-info { height: 112px; padding: 10px 20px; }
+.column-box-trip-info-info1 { height: 46px; line-height: 46px; font-size: 14px; }
+.column-box-trip-info-info2 { height: 46px; line-height: 46px; font-size: 14px; }
+.column-box-trip-info-info3 { height: 46px; line-height: 46px; font-size: 14px; }
+.column-box4 { height: 678px; width: 100%; padding: 0 20px; box-sizing: border-box; }
+.column-box-about1 { height: 248px; width: 100%; padding: 30px; margin: 0 0 20px 0; box-sizing: border-box; }
+.column-box-about2 { height: 410px; width: 100%; padding: 20px 30px 30px 30px; margin: 0 0 20px 0; box-sizing: border-box; }
+.column-box-about-flow1 { height: 188px; width: 100%; margin-bottom: 0px; box-sizing: border-box; }
+.column-box-about-flow2 { height: auto; width: 100%; box-sizing: border-box; display: none; }
+.column-box-about-flow-headsculpture1 { margin: 0 auto 24px; display: none; }
+.column-box-about-flow-headsculpture2 { display: none; }
+.column-box-about-flow-headsculpture3 { margin: 0 auto 24px; display: inherit; }
+.column-box-about-flow-headsculpture1 img { display: block; margin: auto; text-align: center; }
+.column-box-about-flow-headsculpture3 img { display: block; }
+.column-box-about-flow-box { height: auto; width: 100%; box-sizing: border-box; }
+.column-box-about-flow-content { height: auto; width: 100%; text-align: center; }
+.column-box-about-flow-group { display: none; }
+.column-box-about-title { width: 100%; font-size: 24px; text-align: center; }
+.column-box-about-follow-icon { margin: auto; }
+.column-box-about-follow-info { text-align: center; }
+.column-box-about-follow-btn { text-align: center; }
+.footers { height: 152px; margin-top: 44px; }
+.footer { height: 152px; width: 100%; padding: 20px 20px; box-sizing: border-box; }
+.footer-copyright { height: auto; width: 100%; }
+.footer-copyright-content { float: none; text-align: center; margin-bottom: 16px; }
+.footer-copyright-separator { display: none; }
+.footer-language { width: 100%; text-align: center; margin-bottom: 16px; }
+ }
+.anim-ready [data-anim] { opacity: 0; transform: translate3d(0, 56px, 0); transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1); will-change: opacity, transform; }
+.anim-ready [data-anim].is-in { opacity: 1; transform: translate3d(0, 0, 0); }
+@media (prefers-reduced-motion: reduce) {
+	.anim-ready [data-anim],
+	.anim-ready [data-anim].is-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+</style>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>document.documentElement.classList.add('anim-ready');</script>
+</head>
+<body>
+<div class="nav">
+  <div class="nav-pc">
+    <div class="nav-pc1">
+      <div class="nav-pc-logo"><a href="https://ylyyg.github.io/">RUMENGLING</a></div>
+      <div class="nav-pc-center"><button class="theme-btn" type="button" aria-label="切换到深色模式" aria-pressed="false"><img class="theme-icon i-dark" src="images/home/nav_dark.svg" alt=""><img class="theme-icon i-light" src="images/home/nav_light.svg" alt=""></button></div>
+    </div>
+    <div class="nav-pc2">
+      <div class="nav-pc-menu">
+        <ul>
+          <li><a href="#" data-top>首页</a></li>
+          <li><a href="#works">作品</a></li>
+          <li><a href="#music">歌单</a></li>
+          <li><a href="#travel">旅行</a></li>
+          <li><a href="#about">关于</a></li>
+        </ul>
+        <span class="nav-pc-indicator"></span>
+      </div>
+    </div>
+  </div>
+  <div class="nav-mobile">
+    <div class="nav-mobile1">
+      <div class="nav-mobile-menu"><img src="images/home/nav_menu.svg" alt="菜单" role="button" tabindex="0" aria-label="打开菜单" aria-expanded="false">
+        <ul>
+          <li><a href="#" data-top>首页</a></li>
+          <li><a href="#works">作品</a></li>
+          <li><a href="#music">歌单</a></li>
+          <li><a href="#travel">旅行</a></li>
+          <li><a href="#about">关于</a></li>
+        </ul>
+      </div>
+      <div class="nav-mobile-logo"><a href="https://ylyyg.github.io/">RUMENGLING</a></div>
+      <div class="nav-mobile-center"><button class="theme-btn" type="button" aria-label="切换到深色模式" aria-pressed="false"><img class="theme-icon i-dark" src="images/home/nav_dark.svg" alt=""><img class="theme-icon i-light" src="images/home/nav_light.svg" alt=""></button></div>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="main-box">
+    <div class="main-box-left">
+      <div class="main-box-left-content1" data-anim>
+        <p>勇敢的人</p>
+        <p>先享受世界</p>
+      </div>
+      <div class="main-box-left-content2" data-anim>
+        <p>欢迎来到<span>RUMENGLING.COM</span></p>
+        <p>我是<span>POETRY</span>，这里是我的个人主页</p>
+      </div>
+    </div>
+    <div class="main-box-right" data-anim data-delay="180"><img src="images/home/content_poster.svg"></div>
+  </div>
+</div>
+<div class="point"><a name="works"></a></div>
+<div class="column-title" data-anim>
+  <div class="column-title-icon"><img src="images/home/column_project.svg"></div>
+  <div class="column-title-content">作品</div>
+</div>
+<div class="column-box1">
+  <div class="column-box-project" data-anim>
+    <div class="column-box-project-icon"><img src="images/home/column_project_theme.svg"></div>
+    <div class="column-box-project-title">POETRY Theme</div>
+    <div class="column-box-project-content">新一代移动端WordPress主题</div>
+    <div class="column-box-project-btn"><a href="https://www.latiao.org/" target="_blank">前往查看</a></div>
+  </div>
+  <div class="column-box-project" data-anim>
+    <div class="column-box-project-icon"><img src="images/home/column_project_search.svg"></div>
+    <div class="column-box-project-title">APP Search</div>
+    <div class="column-box-project-content">APP查询与快捷访问聚合网站</div>
+    <div class="column-box-project-btn"><a href="https://ylyyg.github.io/as/" target="_blank">前往查看</a></div>
+  </div>
+  <div class="column-box-project" data-anim>
+    <div class="column-box-project-icon"><img src="images/home/column_project_ticket.svg" alt="TICKET One"></div>
+    <div class="column-box-project-title">TICKET One</div>
+    <div class="column-box-project-content">你的纪念票根生成器</div>
+    <div class="column-box-project-btn"><a href="https://ylyyg.github.io/ticketone/" target="_blank">前往查看</a></div>
+  </div>
+</div>
+<div class="point"><a name="music"></a></div>
+<div class="column-title" data-anim>
+  <div class="column-title-icon"><img src="images/home/column_music.svg"></div>
+  <div class="column-title-content">歌单</div>
+</div>
+<div class="column-box2">
+  <div class="column-box-music" data-anim>
+    <div class="column-box-music-title">送你一朵小红花</div>
+    <div class="column-box-music-content">
+      <p>送你一朵小红花</p>
+      <p>开在你昨天新长的枝桠</p>
+      <p><span>奖励你有勇气 主动来和我说话</span></p>
+      <p>不共戴天的冰水啊</p>
+      <p>义无反顾的烈酒啊</p>
+      <p>多么苦难的日子里</p>
+      <p>你都已战胜了它</p>
+    </div>
+  </div>
+  <div class="column-box-music" data-anim>
+    <div class="column-box-music-title">我的歌单</div>
+    <div class="column-box-music-list3">
+      <div class="column-box-music-list-icon"><img src="images/home/column_music_list.svg"></div>
+      <div class="column-box-music-list-title">音乐标题</div>
+      <div class="column-box-music-list-author">歌手</div>
+      <div class="column-box-music-list-time">时长</div>
+    </div>
+    <div class="column-box-music-list1">
+      <div class="column-box-music-list-icon"><img src="images/home/column_music_like1.svg"></div>
+      <div class="column-box-music-list-title">达尔文</div>
+      <div class="column-box-music-list-author">林俊杰</div>
+      <div class="column-box-music-list-time">04:06</div>
+    </div>
+    <div class="column-box-music-list2">
+      <div class="column-box-music-list-icon"><img src="images/home/column_music_like2.svg"></div>
+      <div class="column-box-music-list-title">送你一朵小红花</div>
+      <div class="column-box-music-list-author">赵英俊</div>
+      <div class="column-box-music-list-time">03:52</div>
+    </div>
+    <div class="column-box-music-list1">
+      <div class="column-box-music-list-icon"><img src="images/home/column_music_like1.svg"></div>
+      <div class="column-box-music-list-title">有何不可</div>
+      <div class="column-box-music-list-author">许嵩</div>
+      <div class="column-box-music-list-time">04:01</div>
+    </div>
+    <div class="column-box-music-list3">
+      <div class="column-box-music-list-icon"><img src="images/home/column_music_like1.svg"></div>
+      <div class="column-box-music-list-title">月亮船</div>
+      <div class="column-box-music-list-author">王英姿</div>
+      <div class="column-box-music-list-time">03:59</div>
+    </div>
+  </div>
+</div>
+<div class="point"><a name="travel"></a></div>
+<div class="column-title" data-anim>
+  <div class="column-title-icon"><img src="images/home/column_trip.svg"></div>
+  <div class="column-title-content">旅行</div>
+</div>
+<div class="column-box3">
+  <div class="column-box-trip" data-anim>
+    <div class="column-box-trip-airlines">
+      <div class="column-box-trip-airlines-logo"><img src="images/home/airlines_zh.png"></div>
+      <div class="column-box-trip-airlines-name">深圳航空 ZH9856</div>
+      <div class="column-box-trip-airlines-model">B737</div>
+    </div>
+    <div class="column-box-trip-ticket">
+      <div class="column-box-trip-ticket-code1">NKG</div>
+      <div class="column-box-trip-ticket-code2">SZX</div>
+      <div class="column-box-trip-ticket-airport1">南京禄口</div>
+      <div class="column-box-trip-ticket-icon"><img src="images/home/column_trip_flight.svg"></div>
+      <div class="column-box-trip-ticket-airport2">深圳宝安</div>
+      <div class="column-box-trip-ticket-time1">08:05 计划</div>
+      <div class="column-box-trip-ticket-time2">计划 10:50</div>
+    </div>
+    <div class="column-box-trip-info">
+      <div class="column-box-trip-info-info1">行程日期</div>
+      <div class="column-box-trip-info-info2">起飞时间</div>
+      <div class="column-box-trip-info-info2">降落时间</div>
+      <div class="column-box-trip-info-info3">飞行耗时</div>
+      <div class="column-box-trip-info-info1">25/01/20</div>
+      <div class="column-box-trip-info-info2">08:09</div>
+      <div class="column-box-trip-info-info2">10:17</div>
+      <div class="column-box-trip-info-info3">2h8min</div>
+    </div>
+  </div>
+  <div class="column-box-trip" data-anim>
+    <div class="column-box-trip-airlines">
+      <div class="column-box-trip-airlines-logo"><img src="images/home/railway_cr.png"></div>
+      <div class="column-box-trip-airlines-name">中国铁路 G5639</div>
+      <div class="column-box-trip-airlines-model">CRH380A</div>
+    </div>
+    <div class="column-box-trip-ticket">
+      <div class="column-box-trip-ticket-code1">SHENZHENBEI</div>
+      <div class="column-box-trip-ticket-code2">HKWestKowloon</div>
+      <div class="column-box-trip-ticket-airport1">深圳北</div>
+      <div class="column-box-trip-ticket-icon"><img src="images/home/column_trip_railway.svg"></div>
+      <div class="column-box-trip-ticket-airport2">香港西九龙</div>
+      <div class="column-box-trip-ticket-time1">09:34 计划</div>
+      <div class="column-box-trip-ticket-time2">计划 09:53</div>
+    </div>
+    <div class="column-box-trip-info">
+      <div class="column-box-trip-info-info1">行程日期</div>
+      <div class="column-box-trip-info-info2">开行时间</div>
+      <div class="column-box-trip-info-info2">终到时间</div>
+      <div class="column-box-trip-info-info3">行程耗时</div>
+      <div class="column-box-trip-info-info1">25/01/25</div>
+      <div class="column-box-trip-info-info2">09:34</div>
+      <div class="column-box-trip-info-info2">09:53</div>
+      <div class="column-box-trip-info-info3">19min</div>
+    </div>
+  </div>
+</div>
+<div class="point"><a name="about"></a></div>
+<div class="column-title" data-anim>
+  <div class="column-title-icon"><img src="images/home/column_about.svg"></div>
+  <div class="column-title-content">关于</div>
+</div>
+<div class="column-box4">
+  <div class="column-box-about1" data-anim>
+    <div class="column-box-about-flow1">
+      <div class="column-box-about-flow-headsculpture3"><img src="images/home/column_about_headsculpture.png"></div>
+      <div class="column-box-about-flow-headsculpture1"><img src="images/home/column_about_headsculpture.png"></div>
+      <div class="column-box-about-flow-box">
+        <div class="column-box-about-flow-content">春日灿烂，万物可爱。</div>
+        <div class="column-box-about-flow-group">
+          <div class="column-box-about-flow-icon"><img src="images/home/column_about_time.svg"></div>
+          <div class="column-box-about-flow-time">2027/01/01</div>
+        </div>
+        <div class="column-box-about-flow-group">
+          <div class="column-box-about-flow-icon"><img src="images/home/column_about_phone.svg"></div>
+          <div class="column-box-about-flow-phone">iPhone17 Pro</div>
+        </div>
+        <div class="column-box-about-flow-group">
+          <div class="column-box-about-flow-icon"><img src="images/home/column_about_position.svg"></div>
+          <div class="column-box-about-flow-position">江苏</div>
+        </div>
+      </div>
+    </div>
+    <div class="column-box-about-flow2">
+      <div class="column-box-about-flow-box">
+        <div class="column-box-about-flow-content">The spring sun is bright, and all things are lovely.</div>
+        <div class="column-box-about-flow-group">
+          <div class="column-box-about-flow-icon"><img src="images/home/column_about_time.svg"></div>
+          <div class="column-box-about-flow-time">2027/01/01</div>
+        </div>
+        <div class="column-box-about-flow-group">
+          <div class="column-box-about-flow-icon"><img src="images/home/column_about_phone.svg"></div>
+          <div class="column-box-about-flow-phone">iPhone17 Pro</div>
+        </div>
+        <div class="column-box-about-flow-group">
+          <div class="column-box-about-flow-icon"><img src="images/home/column_about_position.svg"></div>
+          <div class="column-box-about-flow-position">江苏</div>
+        </div>
+      </div>
+      <div class="column-box-about-flow-headsculpture2"><img src="images/home/column_about_headsculpture.png"></div>
+    </div>
+  </div>
+  <div class="column-box-about2" data-anim>
+    <div class="column-box-about-title">关注我</div>
+    <div class="column-box-about-follow">
+      <div class="column-box-about-follow-icon"><img src="images/home/column_about_blog.svg"></div>
+      <div class="column-box-about-follow-info">辣条博客</div>
+      <div class="column-box-about-follow-btn"><a href="https://www.latiao.org/author/rumengling" target="_blank">阅读文章</a></div>
+    </div>
+    <div class="column-box-about-follow">
+      <div class="column-box-about-follow-icon"><img src="images/home/column_about_weibo.svg"></div>
+      <div class="column-box-about-follow-info">新浪微博</div>
+      <div class="column-box-about-follow-btn">暂未提供</div>
+    </div>
+    <div class="column-box-about-follow">
+      <div class="column-box-about-follow-icon"><img src="images/home/column_about_cloudmusic.svg"></div>
+      <div class="column-box-about-follow-info">网易云音乐</div>
+      <div class="column-box-about-follow-btn">暂未提供</div>
+    </div>
+    <div class="column-box-about-follow">
+      <div class="column-box-about-follow-icon"><img src="images/home/column_about_mail.svg"></div>
+      <div class="column-box-about-follow-info">电子邮件</div>
+      <div class="column-box-about-follow-btn">暂未提供</div>
+    </div>
+  </div>
+</div>
+<div class="footers" data-anim>
+<div class="footer">
+  <div class="footer-copyright">
+    <div class="footer-copyright-content">&copy; 2014 - 2027</div>
+    <div class="footer-copyright-separator">丨</div>
+    <div class="footer-copyright-content">DESIGNED BY <a href="https://ylyyg.github.io/" target="_blank">POETRY.</a></div>
+    <div class="footer-copyright-separator">丨</div>
+    <div class="footer-copyright-content">POWERED BY <a href="https://github.com/" target="_blank">GITHUB.</a></div>
+  </div>
+  <div class="footer-language">Language: &nbsp; <a href="https://ylyyg.github.io/">CN</a> <span class="s1">丨</span> <span class="s2">EN</span></div>
+</div>
+</div>
+<script>
+function clearUrlHash() {
+  try {
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  } catch (e) {}
+}
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-anim]'));
+  if (!items.length) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+    return;
+  }
+
+  items.forEach(function (el) {
+    var delay = el.hasAttribute('data-delay') ? (parseInt(el.getAttribute('data-delay'), 10) || 0) : -1;
+    if (delay < 0) {
+      var idx = 0, prev = el.previousElementSibling;
+      while (prev) {
+        if (prev.hasAttribute('data-anim')) idx++;
+        prev = prev.previousElementSibling;
+      }
+      delay = idx * 90;
+    }
+    if (delay > 0) el.style.transitionDelay = delay + 'ms';
+
+    el.addEventListener('transitionend', function onEnd(e) {
+      if (e.target !== el || e.propertyName !== 'transform') return;
+      el.style.transitionDelay = '';
+      el.style.willChange = 'auto';
+      el.removeEventListener('transitionend', onEnd);
+    });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  items.forEach(function (el) { io.observe(el); });
+})();
+(function () {
+  var wrap = document.querySelector('.nav-mobile-menu');
+  if (!wrap) return;
+  var toggle = wrap.querySelector('img');
+  var panel = wrap.querySelector('ul');
+
+  var isOpen = function () { return wrap.classList.contains('is-open'); };
+  var ICON_MENU = 'images/home/nav_menu.svg';
+  var ICON_CLOSE = 'images/home/nav_menu_close.svg';
+  var setOpen = function (open) {
+    wrap.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-open', open);
+    if (toggle) {
+      toggle.src = open ? ICON_CLOSE : ICON_MENU;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    }
+  };
+
+  if (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(!isOpen());
+    });
+    toggle.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        setOpen(!isOpen());
+      }
+    });
+  }
+
+  if (panel) {
+    panel.addEventListener('click', function (e) {
+      var link = e.target.closest('a');
+      if (link) {
+        var toTop = link.hasAttribute('data-top');
+        if (toTop) e.preventDefault();
+        setOpen(false);
+        if (toTop) {
+          clearUrlHash();
+          window.scrollTo(0, 0);
+        }
+        return;
+      }
+      if (e.target === panel) setOpen(false);
+    });
+  }
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1319 && isOpen()) setOpen(false);
+  });
+})();
+(function () {
+  var menu = document.querySelector('.nav-pc-menu');
+  if (!menu) return;
+  var bar = menu.querySelector('.nav-pc-indicator');
+  var items = [].slice.call(menu.querySelectorAll('li'));
+  var links = items.map(function (li) { return li.querySelector('a'); });
+  var points = [].slice.call(document.querySelectorAll('.point'));
+  var active = 0;
+  var hovering = false;
+
+  function textWidth(link) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(link);
+      return range.getBoundingClientRect().width;
+    } catch (e) {
+      return link.offsetWidth;
+    }
+  }
+
+  function moveTo(i) {
+    var li = items[i], link = links[i];
+    if (!li || !link || !bar) return;
+    var w = textWidth(link);
+    var left = li.offsetLeft + (li.offsetWidth - w) / 2;
+    bar.style.width = w + 'px';
+    bar.style.transform = 'translateX(' + left + 'px)';
+    bar.style.opacity = w ? '1' : '0';
+  }
+
+  function setActive(i, force) {
+    if (i === active && !force) return;
+    active = i;
+    links.forEach(function (a, j) { a.classList.toggle('is-active', j === i); });
+    if (!hovering) moveTo(i);
+  }
+
+  function currentIndex() {
+    var line = 64 + 8;
+    var idx = 0;
+    for (var i = 0; i < points.length; i++) {
+      if (points[i].getBoundingClientRect().top <= line) idx = i + 1;
+    }
+    return idx;
+  }
+
+  var ticking = false;
+  var lockIndex = null;
+  var lockTimer = null;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var idx = currentIndex();
+      if (lockIndex !== null) {
+        if (idx === lockIndex) lockIndex = null;
+        else return;
+      }
+      setActive(idx);
+    });
+  }
+
+  links.forEach(function (a, i) {
+    a.addEventListener('mouseenter', function () { hovering = true; moveTo(i); });
+    a.addEventListener('focus', function () { hovering = true; moveTo(i); });
+    a.addEventListener('click', function (e) {
+      if (a.hasAttribute('data-top')) {
+        e.preventDefault();
+        clearUrlHash();
+        window.scrollTo(0, 0);
+      }
+      hovering = false;
+      lockIndex = i;
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(function () { lockIndex = null; }, 1200);
+      setActive(i, true);
+      moveTo(i);
+    });
+  });
+  menu.addEventListener('mouseleave', function () { hovering = false; moveTo(active); });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { moveTo(active); });
+  window.addEventListener('load', function () { setActive(currentIndex(), true); moveTo(active); });
+
+  setActive(currentIndex(), true);
+  moveTo(active);
+})();
+(function () {
+  var root = document.documentElement;
+  var btns = [].slice.call(document.querySelectorAll('.theme-btn'));
+  if (!btns.length) return;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function effective() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return mq && mq.matches ? 'dark' : 'light';
+  }
+
+  function sync() {
+    var dark = effective() === 'dark';
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    });
+  }
+
+  function toggle() {
+    var next = effective() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  }
+
+  btns.forEach(function (b) { b.addEventListener('click', toggle); });
+
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+    else if (mq.addListener) mq.addListener(sync);
+  }
+  sync();
+})();
+</script>
+</body>
+</html>
